@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohit Upadhyay | Data Analyst &amp; Full-Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Mohit Upadhyay — Data Analyst, B.Tech Computer Science Engineering Student at J.C. Bose University of Science and Technology (YMCA), Faridabad, and Microsoft Certified Professional." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- jsPDF for genuine, searchable, selectable ATS-friendly PDF resume generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Supabase JS SDK v2 for persistent authentication, RLS database & storage -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#040816',
+              900: '#070D24',
+              800: '#0E1738',
+              700: '#16224F',
+            },
+          },
+          boxShadow: {
+            glow: '0 0 30px -5px rgba(59, 130, 246, 0.35)',
+            'glow-violet': '0 0 35px -5px rgba(139, 92, 246, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .dark .glass-card {
+      background: rgba(7, 13, 36, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(30, 41, 59, 0.85);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #6366f1 50%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #040816; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden transform transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-navy-800 text-white border border-blue-500/40 shadow-2xl text-xs font-semibold">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toastText">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/90 dark:bg-navy-950/90 backdrop-blur-xl border-b border-slate-200/70 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition-transform">
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+          Mohit<span class="text-blue-600 dark:text-blue-400">.Analytics</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+        <a href="#home" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Home</a>
+        <a href="#about" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">About</a>
+        <a href="#education" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Education</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Skills</a>
+        <a href="#certifications" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Certifications</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Projects</a>
+        <a href="#experience" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Experience</a>
+        <a href="#resume" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Resume</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-navy-800/70 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" aria-label="Toggle Dark or Light Theme" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-amber-300 hover:border-blue-500/50 transition-all" title="Toggle Dark/Light Theme">
+          <i id="sunIcon" data-lucide="sun" class="w-4 h-4"></i>
+          <i id="moonIcon" data-lucide="moon" class="w-4 h-4 hidden text-slate-700"></i>
+        </button>
+
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-navy-800 dark:text-blue-300 border border-slate-700/60 hover:border-blue-500 transition-all">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Admin Panel</span>
+        </button>
+
+        <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Home</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">About</a>
+      <a href="#education" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Education</a>
+      <a href="#skills" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Skills</a>
+      <a href="#certifications" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Certifications</a>
+      <a href="#projects" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Projects</a>
+      <a href="#experience" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Experience</a>
+      <a href="#resume" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Resume</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Contact</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100/60 dark:from-navy-950 dark:via-navy-900 dark:to-navy-950">
+    <div class="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-500/15 dark:bg-blue-600/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-violet-500/15 dark:bg-violet-600/20 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span id="heroHeadline">Data Analyst | B.Tech Computer Science Engineering Student | Microsoft Certified Professional</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+            Hi, I'm Mohit Upadhyay
+            <span class="block mt-2 gradient-text">Building Insights Through Data &amp; Technology.</span>
+          </h1>
+
+          <p id="heroSummary" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            I am a passionate Computer Science Engineering student with a strong interest in Data Analytics, Business Intelligence, and Software Development. I enjoy transforming raw data into meaningful insights through interactive dashboards and analytical solutions. I have hands-on experience with Power BI, SQL, Python, Excel, and modern web technologies. I continuously work on practical projects and professional certifications to strengthen my technical knowledge and problem-solving abilities.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button onclick="downloadActiveResume()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-glow transition-all">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Resume</span>
+            </button>
+
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-800 dark:text-white bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all">
+              <i data-lucide="folder-kanban" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+              <span>View My Projects</span>
+            </a>
+
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a id="heroGithub" href="https://github.com/mohit-up85" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>github.com/mohit-up85</span>
+            </a>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <a id="heroLinkedin" href="https://www.linkedin.com/in/mohit-upadhyay-22a780330" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Executive Snapshot & Profile Portrait Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl dark:shadow-glow relative overflow-hidden">
+            <!-- Profile Portrait Header -->
+            <div class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-200/70 dark:border-slate-800">
+              <div class="relative shrink-0">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-0.5 bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 shadow-glow">
+                  <div class="w-full h-full rounded-[14px] overflow-hidden bg-slate-100 dark:bg-navy-800 flex items-center justify-center">
+                    <img id="heroProfileImg" src="" alt="Mohit Upadhyay" class="hidden w-full h-full object-cover" />
+                    <div id="heroProfilePlaceholder" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-blue-600/20 to-violet-600/20 text-blue-600 dark:text-blue-300">
+                      <span class="font-display text-2xl font-extrabold tracking-tight">MU</span>
+                      <span class="text-[9px] uppercase tracking-wider font-semibold opacity-80">Photo</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-navy-900" title="Available for Data Analyst & Software Roles"></span>
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-1.5">
+                  Open to Roles
+                </span>
+                <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white truncate">Mohit Upadhyay</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">B.Tech CSE &bull; YMCA Faridabad</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Academic CGPA</p>
+                <p id="snapshotCgpa" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1">9.08</p>
+                <p class="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">B.Tech CSE</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/80 border border-slate-200/60 dark:border-slate-700/60">
+                <p class="text-xs text-slate-500 dark:text-slate-400">BI Dashboards</p>
+                <p id="snapshotProjectCount" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1">4+</p>
+                <p class="text-[11px] text-violet-600 dark:text-violet-400 mt-0.5">Power BI &amp; DAX</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-blue-50/70 dark:bg-navy-800/50 border border-blue-100 dark:border-slate-800">
+                <i data-lucide="line-chart" class="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0"></i>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Business Intelligence &amp; Power BI</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">DAX, Power Query, Data Modeling &amp; KPI Storytelling</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-violet-50/70 dark:bg-navy-800/50 border border-violet-100 dark:border-slate-800">
+                <i data-lucide="database" class="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0"></i>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">SQL, Python &amp; Statistical Analysis</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Pandas, NumPy, ETL Pipelines &amp; Data Cleaning</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-indigo-50/70 dark:bg-navy-800/50 border border-indigo-100 dark:border-slate-800">
+                <i data-lucide="code-2" class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">Full-Stack Web Engineering</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">HTML, CSS, JavaScript, React &amp; Responsive Design</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ME & CAREER INTERESTS -->
+  <section id="about" class="py-20 bg-white dark:bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">About Me</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Bridging Analytical Rigor &amp; Modern Software Development
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <p id="aboutSummary" class="text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+            I am a passionate Computer Science Engineering student with a strong interest in Data Analytics, Business Intelligence, and Software Development. I enjoy transforming raw data into meaningful insights through interactive dashboards and analytical solutions. I have hands-on experience with Power BI, SQL, Python, Excel, and modern web technologies. I continuously work on practical projects and professional certifications to strengthen my technical knowledge and problem-solving abilities.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+            <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+              <i data-lucide="map-pin" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+              <span>Faridabad, Haryana, India</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
+              <i data-lucide="mail" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+              <a id="aboutEmail" href="mailto:mohitupadhyay13006@gmail.com" class="hover:underline">mohitupadhyay13006@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-2.5 mb-5">
+            <i data-lucide="compass" class="w-5 h-5 text-violet-600 dark:text-violet-400"></i>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Career Interests</h3>
+          </div>
+          <div id="careerInterestsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EDUCATION SECTION -->
+  <section id="education" class="py-20 bg-slate-50/70 dark:bg-navy-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Academic Background</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Education Timeline</h2>
+      </div>
+      <div id="educationTimeline" class="relative border-l-2 border-blue-600/40 dark:border-blue-500/40 ml-4 sm:ml-6 space-y-8"></div>
+    </div>
+  </section>
+
+  <!-- 4. TECHNICAL SKILLS & RADAR VISUALIZATION -->
+  <section id="skills" class="py-20 bg-white dark:bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Technical Stack</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Skills &amp; Analytical Competencies</h2>
+        </div>
+
+        <div id="skillFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div id="skillsGrid" class="lg:col-span-8 grid sm:grid-cols-2 gap-6"></div>
+
+        <!-- Custom Interactive SVG Radar Chart -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-6 sticky top-24">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Domain Proficiency Radar</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Aggregated competency across core engineering &amp; analytics pillars</p>
+          <div class="flex justify-center items-center py-2">
+            <svg id="radarChart" viewBox="0 0 320 290" class="w-full max-w-[320px] h-auto"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CERTIFICATIONS SECTION -->
+  <section id="certifications" class="py-20 bg-slate-50/70 dark:bg-navy-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Credentials &amp; Badges</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Microsoft &amp; Industry Certifications</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Role-based analytics and engineering credentials across Microsoft Power BI, Microsoft Fabric, Azure AI Database, IBM SkillsBuild, Google Analytics, and NPTEL.
+        </p>
+      </div>
+      <div id="certificationsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 6. FEATURED PROJECTS SECTION -->
+  <section id="projects" class="py-20 bg-white dark:bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div class="max-w-3xl">
+          <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Analytics &amp; BI Portfolio</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Featured Data Analytics Projects</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+            Interactive business intelligence dashboards and analytical solutions built with Power BI, DAX, SQL, and Excel.
+          </p>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- 7. INTERNSHIP EXPERIENCE SECTION -->
+  <section id="experience" class="py-20 bg-slate-50/70 dark:bg-navy-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Professional Journey</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Internship &amp; Industry Experience</h2>
+      </div>
+      <div id="experienceTimeline" class="relative border-l-2 border-violet-600/40 dark:border-violet-500/40 ml-4 sm:ml-6 space-y-8"></div>
+    </div>
+  </section>
+
+  <!-- 8. RESUME SECTION -->
+  <section id="resume" class="py-20 bg-white dark:bg-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Curriculum Vitae</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Verified Resume &amp; Interactive Preview</h2>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-glow">
+              <i data-lucide="file-text" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span id="resumeStatusBadge">Verified ATS-Friendly PDF Resume Ready</span>
+              </div>
+              <h3 id="resumeFileName" class="font-display text-xl font-bold text-slate-900 dark:text-white">Mohit_Upadhyay_Resume.pdf</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Data Analyst | SQL, Power BI, Python, Advanced Excel, DAX | B.Tech CSE (YMCA Faridabad) &bull; CGPA: 9.08
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="toggleResumePreviewBtn" onclick="toggleResumePreview()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all">
+              <i data-lucide="eye" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+              <span id="previewBtnLabel">Preview Resume</span>
+            </button>
+
+            <button onclick="downloadActiveResume()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-glow transition-all">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Resume</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Resume Preview Container (Displays Actual PDF Blob or Uploaded PDF) -->
+        <div id="resumePreviewBox" class="hidden mt-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900">
+          <!-- Actual PDF Iframe (Displays generated ATS PDF or Admin-uploaded PDF) -->
+          <iframe id="uploadedPdfFrame" class="w-full h-[680px]" title="Mohit Upadhyay Resume PDF"></iframe>
+
+          <!-- Fallback Structured Sheet if browser blocks inline PDF iframe -->
+          <div id="structuredResumeSheet" class="hidden p-6 sm:p-10 text-slate-800 dark:text-slate-200 space-y-6 max-w-4xl mx-auto">
+            <div class="border-b border-slate-200 dark:border-slate-700 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h4 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">MOHIT UPADHYAY</h4>
+                <p class="text-sm font-bold text-blue-600 dark:text-blue-400 mt-0.5">DATA ANALYST &bull; B.TECH CSE STUDENT</p>
+              </div>
+              <div class="text-xs space-y-1 text-slate-600 dark:text-slate-400 sm:text-right">
+                <p>Faridabad, Haryana, India &bull; +91 99582 38710</p>
+                <p>mohitupadhyay13006@gmail.com</p>
+                <p>github.com/mohit-up85 &bull; linkedin.com/in/mohit-upadhyay-22a780330</p>
+              </div>
+            </div>
+
+            <div>
+              <h5 class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1.5">Professional Summary</h5>
+              <p class="text-sm leading-relaxed">
+                Computer Science Engineering student with a strong interest in Data Analytics, Business Intelligence, and Software Development. Hands-on experience with SQL, Power BI, Python, Advanced Excel, DAX, Power Query, and modern web technologies.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <h5 class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Core Technical Skills</h5>
+                <ul class="text-xs space-y-1.5">
+                  <li><strong>Data &amp; Analytics:</strong> SQL, Power BI, Python (Pandas, NumPy), Advanced Excel, DAX, Power Query, Statistical Analysis, Data Cleaning &amp; Visualization</li>
+                  <li><strong>Programming &amp; Web:</strong> Python, SQL, JavaScript, C++, HTML, CSS, Bootstrap, Responsive Web Design</li>
+                  <li><strong>Tools:</strong> Power BI Desktop, Git, GitHub, VS Code, Figma, Photoshop</li>
+                </ul>
+              </div>
+              <div>
+                <h5 class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Education &amp; Experience</h5>
+                <ul class="text-xs space-y-2">
+                  <li><strong>B.Tech – Computer Science Engineering (2024–2028)</strong><br />J.C. Bose University of Science and Technology, YMCA, Faridabad &bull; CGPA: 9.08</li>
+                  <li><strong>Data Analyst Intern – YuvaIntern (4 Months, Remote)</strong><br />Practical exposure to data analytics, data analysis and reporting, working with analytical tools, and understanding real-world datasets.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <h5 class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Key Projects &amp; Certifications</h5>
+              <p class="text-xs leading-relaxed">
+                <strong>Projects:</strong> Mobile Sales Data Dashboard, Zomato Data Analysis, US Hospital Analysis Dashboard, IPL Performance Analysis Dashboard.<br />
+                <strong>Certifications:</strong> Microsoft PL-300, DP-600, DP-700, DP-800 (Subject to Verification), IBM SkillsBuild Data Analytics &amp; BI Lab, IBM Cybersecurity Fundamentals, Google Analytics, NPTEL Applied Positive Psychology, Excel Certification, UniAthena Power BI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CONTACT SECTION -->
+  <section id="contact" class="py-20 bg-slate-50/70 dark:bg-navy-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs uppercase tracking-widest font-bold text-blue-600 dark:text-blue-400 mb-2">Get In Touch</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Let's Connect &amp; Collaborate</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Feel free to reach out for Data Analytics opportunities, Business Intelligence dashboards, internships, or software engineering collaborations.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-3xl p-6 space-y-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Email Address</p>
+                <a href="mailto:mohitupadhyay13006@gmail.com" class="text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 break-all">mohitupadhyay13006@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Phone / WhatsApp</p>
+                <a href="tel:+919958238710" class="text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">+91 99582 38710</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-violet-600/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Location</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Faridabad, Haryana, India</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap gap-3">
+              <a href="https://github.com/mohit-up85" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-navy-800 hover:bg-blue-600 transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/mohit-upadhyay-22a780330" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactName" class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Full Name</label>
+                <input type="text" id="contactName" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label for="contactMobile" class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Mobile Number</label>
+                <input type="tel" id="contactMobile" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contactSenderEmail" class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Email Address</label>
+                <input type="email" id="contactSenderEmail" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label for="contactSubject" class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Subject</label>
+                <input type="text" id="contactSubject" required placeholder="Internship / Project Inquiry" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactMessage" class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="Write your message for Mohit Upadhyay..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+
+            <button type="submit" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-glow transition-all">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 bg-white dark:bg-navy-950 border-t border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 <strong class="text-slate-800 dark:text-slate-200">Mohit Upadhyay</strong>. All rights reserved.</p>
+      <p>Data Analyst &bull; Business Intelligence &bull; B.Tech CSE (YMCA Faridabad)</p>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-lg w-full bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="modalProjectTitle" class="font-display text-xl font-bold text-slate-900 dark:text-white">Project Title</h3>
+        <button onclick="closeProjectModal()" aria-label="Close Project Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:text-red-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="modalProjectDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div id="modalProjectTech" class="flex flex-wrap gap-2"></div>
+      <div id="modalProjectLinks" class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL PANEL MODAL (SUPABASE AUTH + ROLE-PROTECTED) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <!-- 1. RESTRICTED ADMIN LOGIN SCREEN -->
+    <div id="adminLockView" class="hidden max-w-md mx-auto my-12 bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-[11px] font-extrabold tracking-wider uppercase">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+          <span>RESTRICTED AREA – ONLY FOR ADMIN</span>
+        </div>
+        <button onclick="closeAdminModal()" aria-label="Close Admin Login" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:text-red-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-wide">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span>ONLY FOR ADMIN</span>
+        </div>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Owner Authentication</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Access Restricted. This dashboard is exclusively available to the website owner (<strong>Mohit Upadhyay</strong>). Unauthorized login attempts are logged and reported via security email alert.
+        </p>
+      </div>
+
+      <!-- Auth Provider Mode Pill -->
+      <div id="authModeBanner" class="px-3.5 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-700 dark:text-blue-300 flex items-center justify-between">
+        <span id="authModeText">Checking security provider...</span>
+        <i data-lucide="server" class="w-3.5 h-3.5 shrink-0"></i>
+      </div>
+
+      <form id="adminUnlockForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Admin Email</label>
+          <input type="email" id="adminEmailInput" value="mohitupadhyay13006@gmail.com" readonly class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-not-allowed" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Admin Password</label>
+          <input type="password" id="unlockPasswordInput" required autocomplete="current-password" placeholder="Enter owner password" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <p id="rateLimitNotice" class="hidden text-xs text-amber-600 dark:text-amber-400 font-semibold"></p>
+        <p id="unlockError" class="hidden text-xs text-red-500 font-bold"></p>
+
+        <button type="submit" id="adminLoginSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-xs font-semibold shadow-glow transition-all flex items-center justify-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <span>Authenticate &amp; Open Dashboard</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- 2. NON-OWNER / VISITOR ACCESS DENIED VIEW -->
+    <div id="adminUnauthorizedView" class="hidden max-w-md mx-auto my-12 bg-white dark:bg-navy-900 rounded-3xl border border-red-500/40 shadow-2xl p-6 sm:p-8 space-y-5 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center">
+        <i data-lucide="shield-x" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wider uppercase bg-red-500/10 text-red-600 dark:text-red-400">
+          ONLY FOR ADMIN
+        </span>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Access Denied</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Access Restricted. This dashboard is exclusively available to the website owner.
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button onclick="lockAdminSession()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold">Sign Out</button>
+        <button onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">Return to Portfolio</button>
+      </div>
+    </div>
+
+    <!-- 3. UNLOCKED ADMIN DASHBOARD -->
+    <div id="adminDashboardView" class="hidden max-w-5xl mx-auto bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden my-6">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-slate-50 dark:bg-navy-950">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Mohit's Portfolio Admin Dashboard</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Persistent Verified Session &bull; Manage projects, profile photo, resume, certifications &amp; inbox</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="lockAdminSession()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-300 border border-red-500/25 text-xs font-semibold hover:bg-red-500/20">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout / Lock Admin
+          </button>
+          <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-300">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="px-6 pt-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 bg-slate-50/50 dark:bg-navy-900">
+        <button onclick="switchAdminTab('inbox')" id="tab-inbox" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold bg-blue-600 text-white">Messages Inbox (<span id="inboxCount">0</span>)</button>
+        <button onclick="switchAdminTab('photo')" id="tab-photo" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Profile Photo</button>
+        <button onclick="switchAdminTab('projects')" id="tab-projects" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Projects</button>
+        <button onclick="switchAdminTab('certifications')" id="tab-certifications" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Certifications</button>
+        <button onclick="switchAdminTab('education')" id="tab-education" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Education &amp; CGPA</button>
+        <button onclick="switchAdminTab('resume')" id="tab-resume" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Resume Upload</button>
+        <button onclick="switchAdminTab('security')" id="tab-security" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Security Logs</button>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Admin Permanent Messages Inbox Panel -->
+        <div id="panel-inbox" class="admin-panel space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Permanent Contact Messages Inbox</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Protected by Row Level Security (RLS) so only Mohit Upadhyay can read or delete messages.</p>
+            </div>
+          </div>
+          <div id="adminInboxList" class="space-y-3"></div>
+        </div>
+
+        <!-- Admin Profile Photo Panel -->
+        <div id="panel-photo" class="admin-panel hidden max-w-lg space-y-4">
+          <h3 class="font-bold text-base">Upload Your Profile Photo</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Upload a clear portrait photo (JPG, PNG, or WEBP). Syncs to Supabase Storage when configured or persists locally.</p>
+          <div class="flex items-center gap-4">
+            <img id="adminPhotoPreview" src="" alt="Preview" class="hidden w-20 h-20 rounded-2xl object-cover border border-slate-300 dark:border-slate-700" />
+            <input type="file" id="profilePhotoInput" accept="image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700" />
+          </div>
+          <button onclick="removeProfilePhoto()" class="text-xs text-red-500 hover:underline">Remove Current Photo</button>
+        </div>
+
+        <!-- Admin Projects Panel -->
+        <div id="panel-projects" class="admin-panel hidden grid md:grid-cols-12 gap-6">
+          <form id="adminProjectForm" class="md:col-span-5 space-y-3 bg-slate-50 dark:bg-navy-800/60 p-5 rounded-2xl">
+            <h3 class="font-bold text-sm" id="projectFormHeading">Add New Project</h3>
+            <input type="hidden" id="editProjectIndex" value="-1" />
+            <input type="text" id="pTitle" required placeholder="Project Title" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+            <textarea id="pDesc" rows="3" required placeholder="Project Description" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+            <input type="text" id="pTech" required placeholder="Technologies (comma separated: Power BI, DAX, SQL)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+            <input type="url" id="pGithub" placeholder="GitHub Repo URL (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+            <input type="url" id="pDemo" placeholder="Live Demo URL (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Save Project</button>
+          </form>
+          <div id="adminProjectsList" class="md:col-span-7 space-y-3"></div>
+        </div>
+
+        <!-- Admin Certifications Panel -->
+        <div id="panel-certifications" class="admin-panel hidden space-y-4">
+          <p class="text-xs text-slate-500 dark:text-slate-400">Update official Credential IDs, Issue Dates, or Verification URLs for any certification below:</p>
+          <div id="adminCertList" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Admin Education & CGPA Panel -->
+        <div id="panel-education" class="admin-panel hidden max-w-lg space-y-4">
+          <h3 class="font-bold text-base">Update Academic CGPA &amp; Details</h3>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Degree</label>
+            <input type="text" id="eduDegreeInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Institution</label>
+            <input type="text" id="eduInstInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">CGPA</label>
+            <input type="text" id="eduCgpaInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <button onclick="saveEducationSettings()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">Save Academic Details</button>
+        </div>
+
+        <!-- Admin Resume Upload Panel -->
+        <div id="panel-resume" class="admin-panel hidden max-w-lg space-y-4">
+          <h3 class="font-bold text-base">Upload or Replace Resume PDF</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Upload an actual PDF file (max 4.5 MB). Both the Resume Preview and Download Resume button will immediately use your uploaded PDF.</p>
+          <input type="file" id="resumeFileInput" accept="application/pdf,.pdf" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700" />
+          <button onclick="resetDefaultResume()" class="text-xs text-red-500 hover:underline">Reset to Built-in ATS Resume PDF</button>
+        </div>
+
+        <!-- Admin Security & Failed Login Audit Panel -->
+        <div id="panel-security" class="admin-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Security &amp; Failed Login Alert Log</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Every incorrect password attempt triggers a rate-limited backend alert email to <strong>mohitupadhyay13006@gmail.com</strong> (without logging the entered password).</p>
+            </div>
+          </div>
+          <div id="securityAuditList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE CONFIGURATION
+    // =========================================================================
+    // SECURITY NOTICE:
+    // - Never place your Supabase Secret Key, service_role key, or Resend API key here.
+    // - Replace 'YOUR_SUPABASE_PUBLISHABLE_KEY' with your public sb_publishable_... key.
+    // - Row Level Security (RLS) on your Supabase project protects all write/admin operations.
+    const SUPABASE_CONFIG = {
+  url: 'https://tpsfrtfmksfstzgeqjki.supabase.co',
+  publishableKey: 'sb_publishable_8FADSm4SxjyODUe4uRQY5A_oxqMEd_L',
+  ownerEmail: 'mohitupadhyay13006@gmail.com',
+  failedLoginEdgeFunction: 'notify-failed-login',
+};
+
+    const isSupabaseConfigured =
+      SUPABASE_CONFIG.url.startsWith('https://') &&
+      SUPABASE_CONFIG.publishableKey.length > 20 &&
+      !SUPABASE_CONFIG.publishableKey.includes('YOUR_SUPABASE');
+
+    const supabaseClient = isSupabaseConfigured
+      ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+          },
+        })
+      : null;
+
+    // =========================================================================
+    // 2. PERSISTENT AUTHENTICATION, ROLE GUARD & FAILED-LOGIN RATE LIMITING
+    // =========================================================================
+    const MESSAGES_STORAGE_KEY = 'mohit_portfolio_messages_v1';
+    const SECURITY_LOGS_KEY = 'mohit_security_audit_v1';
+    const RATE_LIMIT_KEY = 'mohit_auth_ratelimit_v1';
+
+    let currentAuthUser = null; // Holds verified Supabase User object when authenticated
+    let generatedPdfBlobUrl = '';
+
+    function isAuthorizedOwner(user) {
+      return Boolean(
+        user &&
+          user.email &&
+          user.email.toLowerCase() === SUPABASE_CONFIG.ownerEmail.toLowerCase()
+      );
+    }
+
+    // Listen to Supabase Auth state changes automatically across reloads & tabs
+    if (supabaseClient) {
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        currentAuthUser = session?.user || null;
+        if (!document.getElementById('adminModal').classList.contains('hidden')) {
+          renderAdminModalView();
+        }
+      });
+    }
+
+    async function checkExistingSession() {
+      if (!supabaseClient) return null;
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error || !data?.session?.user) {
+        currentAuthUser = null;
+        return null;
+      }
+      currentAuthUser = data.session.user;
+      return currentAuthUser;
+    }
+
+    // Client-side rate limiter (paired with server-side rate limiting in Edge Function)
+    function getRateLimitState() {
+      try {
+        return JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) || '{"attempts":0,"lockUntil":0,"lastAlertSent":0}');
+      } catch {
+        return { attempts: 0, lockUntil: 0, lastAlertSent: 0 };
+      }
+    }
+
+    function saveRateLimitState(rl) {
+      localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(rl));
+    }
+
+    function recordSecurityLog(entry) {
+      try {
+        const logs = JSON.parse(localStorage.getItem(SECURITY_LOGS_KEY) || '[]');
+        logs.unshift(entry);
+        localStorage.setItem(SECURITY_LOGS_KEY, JSON.stringify(logs.slice(0, 50)));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    // Trigger secure backend email notification on failed password attempt
+    async function reportFailedAdminAttempt(attemptCount) {
+      const rl = getRateLimitState();
+      const now = Date.now();
+      const timestampIso = new Date().toISOString();
+      const userAgent = navigator.userAgent;
+
+      // Rate limit alert emails to at most 1 email per 3 minutes to avoid spam
+      const canSendAlertEmail = now - (rl.lastAlertSent || 0) > 3 * 60 * 1000;
+
+      recordSecurityLog({
+        timestamp: new Date().toLocaleString(),
+        event: 'Failed Admin Login Attempt',
+        attemptNumber: attemptCount,
+        alertDispatched: canSendAlertEmail && isSupabaseConfigured ? 'Sent to Admin Email' : 'Rate-Limited / Logged',
+        deviceInfo: userAgent.slice(0, 90),
+      });
+
+      if (canSendAlertEmail) {
+        rl.lastAlertSent = now;
+        saveRateLimitState(rl);
+
+        if (supabaseClient) {
+          try {
+            // Calls Supabase Edge Function 'notify-failed-login' which uses server-side Resend API key
+            // NEVER sends the entered password
+            await supabaseClient.functions.invoke(SUPABASE_CONFIG.failedLoginEdgeFunction, {
+              body: {
+                adminEmail: SUPABASE_CONFIG.ownerEmail,
+                timestamp: timestampIso,
+                attemptCount,
+                userAgent,
+                pageUrl: window.location.href,
+              },
+            });
+          } catch (err) {
+            console.warn('Failed login alert invocation deferred:', err);
+          }
+        }
+      }
+    }
+
+    async function openAdminModal(defaultTab = 'inbox') {
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+
+      if (supabaseClient) {
+        await checkExistingSession();
+      }
+
+      renderAdminModalView(defaultTab);
+    }
+
+    function renderAdminModalView(defaultTab = 'inbox') {
+      const lockView = document.getElementById('adminLockView');
+      const unauthView = document.getElementById('adminUnauthorizedView');
+      const dashView = document.getElementById('adminDashboardView');
+      const authModeText = document.getElementById('authModeText');
+
+      lockView.classList.add('hidden');
+      unauthView.classList.add('hidden');
+      dashView.classList.add('hidden');
+
+      if (authModeText) {
+        authModeText.textContent = isSupabaseConfigured
+          ? 'Supabase Auth Connected (tpsfrtfmksfstzgeqjki)'
+          : 'Paste your Supabase Publishable Key in index.html to activate login';
+      }
+
+      if (!currentAuthUser) {
+        lockView.classList.remove('hidden');
+        document.getElementById('unlockError').classList.add('hidden');
+        document.getElementById('unlockPasswordInput').value = '';
+        updateRateLimitUI();
+      } else if (!isAuthorizedOwner(currentAuthUser)) {
+        // Logged in with a non-owner account -> strictly block access
+        unauthView.classList.remove('hidden');
+      } else {
+        dashView.classList.remove('hidden');
+        renderAdminLists();
+        switchAdminTab(defaultTab);
+      }
+      lucide.createIcons();
+    }
+
+    function updateRateLimitUI() {
+      const rl = getRateLimitState();
+      const notice = document.getElementById('rateLimitNotice');
+      const btn = document.getElementById('adminLoginSubmitBtn');
+      const now = Date.now();
+      if (rl.lockUntil && now < rl.lockUntil) {
+        const secs = Math.ceil((rl.lockUntil - now) / 1000);
+        notice.textContent = `Too many failed attempts. Login temporarily locked for ${secs}s.`;
+        notice.classList.remove('hidden');
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        notice.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    async function lockAdminSession() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      currentAuthUser = null;
+      showToast('Logged out & Admin Panel locked.');
+      renderAdminModalView();
+    }
+
+    document.getElementById('adminUnlockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rl = getRateLimitState();
+      const now = Date.now();
+      const errEl = document.getElementById('unlockError');
+
+      if (rl.lockUntil && now < rl.lockUntil) {
+        updateRateLimitUI();
+        return;
+      }
+
+      const password = document.getElementById('unlockPasswordInput').value;
+      const email = SUPABASE_CONFIG.ownerEmail;
+
+      if (!supabaseClient) {
+        errEl.textContent =
+          'Please paste your Supabase Publishable Key into SUPABASE_CONFIG.publishableKey in index.html to enable live authentication.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('adminLoginSubmitBtn');
+      btn.disabled = true;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      btn.disabled = false;
+
+      if (error || !data?.user || !isAuthorizedOwner(data.user)) {
+        rl.attempts = (rl.attempts || 0) + 1;
+        if (rl.attempts >= 5) {
+          rl.lockUntil = Date.now() + 60 * 1000; // 60-second cooldown after 5 wrong attempts
+        }
+        saveRateLimitState(rl);
+        updateRateLimitUI();
+
+        errEl.textContent = 'Incorrect Admin Password. Access Denied.';
+        errEl.classList.remove('hidden');
+        document.getElementById('unlockPasswordInput').value = '';
+
+        await reportFailedAdminAttempt(rl.attempts);
+        return;
+      }
+
+      // Reset rate limit counter on verified owner login
+      saveRateLimitState({ attempts: 0, lockUntil: 0, lastAlertSent: rl.lastAlertSent || 0 });
+      currentAuthUser = data.user;
+      errEl.classList.add('hidden');
+      showToast('Welcome back, Mohit Upadhyay! Admin session active.');
+      await syncFromSupabaseCloud();
+      renderAdminModalView('inbox');
+    });
+
+    // =========================================================================
+    // 3. INITIAL PORTFOLIO DATA & CLOUD / LOCAL SYNC
+    // =========================================================================
+    const DEFAULT_STATE = {
+      profileImageDataUrl: '',
+      careerInterests: [
+        'Data Analytics',
+        'Business Intelligence',
+        'Power BI Development',
+        'SQL & Database Management',
+        'Python Programming',
+        'Frontend Development',
+        'Software Engineering',
+      ],
+      education: {
+        degree: 'B.Tech – Computer Science Engineering',
+        institution: 'J.C. Bose University of Science and Technology, YMCA, Faridabad',
+        duration: '2024–2028',
+        cgpa: '9.08',
+      },
+      skills: [
+        { name: 'Python', category: 'Programming', proficiency: 90 },
+        { name: 'SQL', category: 'Programming', proficiency: 92 },
+        { name: 'JavaScript', category: 'Programming', proficiency: 84 },
+        { name: 'C++', category: 'Programming', proficiency: 82 },
+        { name: 'Microsoft Power BI', category: 'Data Analytics', proficiency: 95 },
+        { name: 'Microsoft Excel', category: 'Data Analytics', proficiency: 93 },
+        { name: 'DAX', category: 'Data Analytics', proficiency: 90 },
+        { name: 'Power Query', category: 'Data Analytics', proficiency: 91 },
+        { name: 'Pandas', category: 'Data Analytics', proficiency: 88 },
+        { name: 'NumPy', category: 'Data Analytics', proficiency: 85 },
+        { name: 'Data Cleaning', category: 'Data Analytics', proficiency: 94 },
+        { name: 'Data Visualization', category: 'Data Analytics', proficiency: 94 },
+        { name: 'Statistical Analysis', category: 'Data Analytics', proficiency: 86 },
+        { name: 'HTML', category: 'Web Development', proficiency: 92 },
+        { name: 'CSS', category: 'Web Development', proficiency: 89 },
+        { name: 'JavaScript', category: 'Web Development', proficiency: 85 },
+        { name: 'Bootstrap', category: 'Web Development', proficiency: 86 },
+        { name: 'Responsive Web Design', category: 'Web Development', proficiency: 90 },
+        { name: 'Git', category: 'Tools', proficiency: 87 },
+        { name: 'GitHub', category: 'Tools', proficiency: 90 },
+        { name: 'VS Code', category: 'Tools', proficiency: 94 },
+        { name: 'Figma', category: 'Tools', proficiency: 80 },
+        { name: 'Photoshop', category: 'Tools', proficiency: 78 },
+        { name: 'Power BI Desktop', category: 'Tools', proficiency: 95 },
+      ],
+      certifications: [
+        { code: 'PL-300', title: 'Microsoft Power BI Data Analyst', issuer: 'Microsoft', status: 'Subject to Verification', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'DP-600', title: 'Microsoft Fabric Analytics Engineer', issuer: 'Microsoft', status: 'Subject to Verification', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'DP-700', title: 'Microsoft Fabric Data Engineer', issuer: 'Microsoft', status: 'Subject to Verification', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'DP-800', title: 'Azure AI Database Engineer', issuer: 'Microsoft', status: 'Subject to Verification', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'IBM-BI', title: 'Data Analytics and Business Intelligence Lab', issuer: 'IBM SkillsBuild', status: 'Completed', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'IBM-SEC', title: 'IBM Cybersecurity Fundamentals', issuer: 'IBM SkillsBuild', status: 'Completed', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'GA', title: 'Google Analytics', issuer: 'Google', status: 'Completed', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'NPTEL', title: 'NPTEL Applied Positive Psychology', issuer: 'NPTEL', status: 'Completed', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'EXCEL', title: 'Excel Certification', issuer: 'Analytics Credential', status: 'Completed', issueDate: '', credentialId: '', verificationUrl: '' },
+        { code: 'UNI-PBI', title: 'UniAthena Power BI', issuer: 'UniAthena', status: 'Completed', issueDate: '', credentialId: '', verificationUrl: '' },
+      ],
+      projects: [
+        {
+          title: 'Mobile Sales Data Dashboard',
+          description: 'An interactive Power BI dashboard designed to analyze mobile sales performance, revenue trends, customer behavior, and product performance.',
+          technologies: ['Power BI', 'DAX', 'Excel', 'Data Visualization'],
+          githubUrl: '',
+          liveDemoUrl: '',
+        },
+        {
+          title: 'Zomato Data Analysis',
+          description: 'An analytical dashboard that explores restaurant performance, ratings, pricing, customer preferences, and business insights.',
+          technologies: ['Power BI', 'SQL', 'Excel', 'Data Cleaning'],
+          githubUrl: '',
+          liveDemoUrl: '',
+        },
+        {
+          title: 'US Hospital Analysis Dashboard',
+          description: 'A data analytics project focused on hospital performance, patient trends, healthcare metrics, and operational insights.',
+          technologies: ['Power BI', 'DAX', 'Data Modeling', 'Excel'],
+          githubUrl: '',
+          liveDemoUrl: '',
+        },
+        {
+          title: 'IPL Performance Analysis Dashboard',
+          description: 'An interactive cricket analytics dashboard that explores team performance, player statistics, match results, and tournament insights.',
+          technologies: ['Power BI', 'DAX', 'Data Visualization', 'Excel'],
+          githubUrl: '',
+          liveDemoUrl: '',
+        },
+      ],
+      experiences: [
+        {
+          company: 'YuvaIntern',
+          role: 'Data Analyst Intern',
+          mode: 'Remote Internship',
+          duration: '4 Months',
+          highlights: [
+            'Practical exposure to data analytics.',
+            'Data analysis and reporting.',
+            'Working with analytical tools.',
+            'Understanding real-world datasets.',
+          ],
+        },
+      ],
+      customResumeDataUrl: '',
+      customResumeName: '',
+    };
+
+    let state = JSON.parse(localStorage.getItem('mohit_portfolio_state_v1') || 'null') || structuredClone(DEFAULT_STATE);
+    // Clean any legacy "(Sem 1)" or "(Semester 1)" text in cached localStorage state
+    if (state?.education?.cgpa) {
+      state.education.cgpa = state.education.cgpa.replace(/\s*\((Sem|Semester)\s*1\)/gi, '').trim();
+    }
+    let activeSkillFilter = 'All';
+
+    async function syncFromSupabaseCloud() {
+      if (!supabaseClient) return;
+      try {
+        const { data: settingsRow } = await supabaseClient
+          .from('portfolio_settings')
+          .select('*')
+          .eq('id', 1)
+          .maybeSingle();
+
+        if (settingsRow) {
+          if (settingsRow.profile_image_url !== undefined) state.profileImageDataUrl = settingsRow.profile_image_url || '';
+          if (settingsRow.resume_pdf_url !== undefined) state.customResumeDataUrl = settingsRow.resume_pdf_url || '';
+          if (settingsRow.resume_file_name !== undefined) state.customResumeName = settingsRow.resume_file_name || '';
+          if (settingsRow.education) {
+            state.education = settingsRow.education;
+            state.education.cgpa = String(state.education.cgpa || '9.08').replace(/\s*\((Sem|Semester)\s*1\)/gi, '').trim();
+          }
+          if (Array.isArray(settingsRow.certifications) && settingsRow.certifications.length > 0) {
+            state.certifications = settingsRow.certifications;
+          }
+        }
+
+        const { data: cloudProjects } = await supabaseClient
+          .from('portfolio_projects')
+          .select('*')
+          .order('sort_order', { ascending: true });
+
+        if (Array.isArray(cloudProjects) && cloudProjects.length > 0) {
+          state.projects = cloudProjects.map((row) => ({
+            id: row.id,
+            title: row.title,
+            description: row.description,
+            technologies: row.technologies || [],
+            githubUrl: row.github_url || '',
+            liveDemoUrl: row.live_demo_url || '',
+          }));
+        }
+
+        saveStateLocalOnly();
+        renderAll();
+      } catch (err) {
+        console.warn('Cloud sync skipped:', err);
+      }
+    }
+
+    function saveStateLocalOnly() {
+      try {
+        localStorage.setItem('mohit_portfolio_state_v1', JSON.stringify(state));
+      } catch {
+        // Ignore quota warnings
+      }
+    }
+
+    async function saveState() {
+      saveStateLocalOnly();
+      if (!supabaseClient || !isAuthorizedOwner(currentAuthUser)) return;
+      try {
+        await supabaseClient.from('portfolio_settings').upsert({
+          id: 1,
+          profile_image_url: state.profileImageDataUrl,
+          resume_pdf_url: state.customResumeDataUrl,
+          resume_file_name: state.customResumeName,
+          education: state.education,
+          certifications: state.certifications,
+          updated_at: new Date().toISOString(),
+        });
+      } catch (err) {
+        showToast('Cloud sync failed. Check Supabase RLS permissions.');
+      }
+    }
+
+    function getSavedMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(MESSAGES_STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMessages(list) {
+      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    // =========================================================================
+    // 4. ATS-FRIENDLY SEARCHABLE VECTOR PDF RESUME GENERATOR (jsPDF)
+    // =========================================================================
+    function buildAtsResumePdfBlob() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      const marginX = 48;
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const maxWidth = pageWidth - marginX * 2;
+      let y = 52;
+
+      const addSectionHeading = (title) => {
+        y += 10;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(29, 78, 216);
+        doc.text(title.toUpperCase(), marginX, y);
+        y += 4;
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.8);
+        doc.line(marginX, y, pageWidth - marginX, y);
+        y += 14;
+        doc.setTextColor(30, 41, 59);
+      };
+
+      // Header
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(20);
+      doc.setTextColor(15, 23, 42);
+      doc.text('MOHIT UPADHYAY', marginX, y);
+      y += 18;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(37, 99, 235);
+      doc.text('Data Analyst | B.Tech Computer Science Engineering Student', marginX, y);
+      y += 15;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(71, 85, 105);
+      doc.text(
+        'Faridabad, Haryana, India  |  +91 99582 38710  |  mohitupadhyay13006@gmail.com',
+        marginX,
+        y
+      );
+      y += 13;
+      doc.text(
+        'GitHub: github.com/mohit-up85  |  LinkedIn: linkedin.com/in/mohit-upadhyay-22a780330',
+        marginX,
+        y
+      );
+      y += 8;
+
+      // Professional Summary
+      addSectionHeading('Professional Summary');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.8);
+      const summaryLines = doc.splitTextToSize(
+        'Computer Science Engineering student with a strong interest in Data Analytics, Business Intelligence, and Software Development. Experienced in transforming raw data into meaningful insights through interactive dashboards and analytical solutions using SQL, Power BI, Python, Advanced Excel, DAX, Power Query, and modern web technologies.',
+        maxWidth
+      );
+      doc.text(summaryLines, marginX, y);
+      y += summaryLines.length * 13 + 2;
+
+      // Education
+      addSectionHeading('Education');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text(`${state.education.degree} (${state.education.duration})`, marginX, y);
+      doc.text(`CGPA: ${state.education.cgpa}`, pageWidth - marginX, y, { align: 'right' });
+      y += 14;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.text(state.education.institution, marginX, y);
+      y += 10;
+
+      // Technical Skills
+      addSectionHeading('Technical Skills');
+      const skillLines = [
+        'Data Analytics & BI: SQL, Power BI, Python (Pandas, NumPy), Advanced Excel, DAX, Power Query, Statistical Analysis, Data Cleaning, Data Visualization',
+        'Programming & Web Development: Python, SQL, JavaScript, C++, HTML, CSS, Bootstrap, Responsive Web Design',
+        'Developer & BI Tools: Power BI Desktop, Git, GitHub, VS Code, Figma, Photoshop',
+      ];
+      doc.setFontSize(9.5);
+      skillLines.forEach((line) => {
+        const split = doc.splitTextToSize(line, maxWidth);
+        doc.text(split, marginX, y);
+        y += split.length * 13 + 2;
+      });
+
+      // Internship Experience
+      addSectionHeading('Experience');
+      state.experiences.forEach((exp) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text(`${exp.role} — ${exp.company} (${exp.mode})`, marginX, y);
+        doc.text(exp.duration, pageWidth - marginX, y, { align: 'right' });
+        y += 14;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        exp.highlights.forEach((h) => {
+          doc.text(`•  ${h}`, marginX + 8, y);
+          y += 13;
+        });
+      });
+
+      // Featured Projects
+      addSectionHeading('Data Analytics & BI Projects');
+      state.projects.forEach((p) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.8);
+        doc.text(`${p.title}  [${p.technologies.join(', ')}]`, marginX, y);
+        y += 13;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.3);
+        const descLines = doc.splitTextToSize(p.description, maxWidth - 8);
+        doc.text(descLines, marginX + 8, y);
+        y += descLines.length * 12 + 5;
+      });
+
+      // Certifications
+      addSectionHeading('Certifications');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.3);
+      state.certifications.forEach((c) => {
+        if (y > 785) {
+          doc.addPage();
+          y = 48;
+        }
+        const statusNote = c.status === 'Subject to Verification' ? ' (Subject to Verification)' : '';
+        doc.text(`•  ${c.code} — ${c.title} (${c.issuer})${statusNote}`, marginX + 6, y);
+        y += 12.5;
+      });
+
+      return doc.output('blob');
+    }
+
+    function getActiveResumePdfUrl() {
+      if (state.customResumeDataUrl) {
+        return state.customResumeDataUrl;
+      }
+      if (!generatedPdfBlobUrl && window.jspdf) {
+        const blob = buildAtsResumePdfBlob();
+        generatedPdfBlobUrl = URL.createObjectURL(blob);
+      }
+      return generatedPdfBlobUrl;
+    }
+
+    function syncResumeUI() {
+      const hasCustom = Boolean(state.customResumeDataUrl);
+      document.getElementById('resumeFileName').textContent = hasCustom
+        ? state.customResumeName
+        : 'Mohit_Upadhyay_Resume.pdf';
+
+      const frame = document.getElementById('uploadedPdfFrame');
+      const sheet = document.getElementById('structuredResumeSheet');
+      const pdfUrl = getActiveResumePdfUrl();
+
+      if (pdfUrl) {
+        frame.src = pdfUrl;
+        frame.classList.remove('hidden');
+        sheet.classList.add('hidden');
+      } else {
+        frame.classList.add('hidden');
+        sheet.classList.remove('hidden');
+      }
+    }
+
+    function toggleResumePreview() {
+      const box = document.getElementById('resumePreviewBox');
+      const label = document.getElementById('previewBtnLabel');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        syncResumeUI();
+      }
+      box.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Hide Preview' : 'Preview Resume';
+    }
+
+    function downloadActiveResume() {
+      if (state.customResumeDataUrl) {
+        const a = document.createElement('a');
+        a.href = state.customResumeDataUrl;
+        a.download = state.customResumeName || 'Mohit_Upadhyay_Resume.pdf';
+        a.click();
+        showToast('Downloading Mohit_Upadhyay_Resume.pdf...');
+        return;
+      }
+
+      if (window.jspdf) {
+        const blob = buildAtsResumePdfBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Mohit_Upadhyay_Resume.pdf';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Downloading Mohit_Upadhyay_Resume.pdf...');
+      }
+    }
+
+    // =========================================================================
+    // 5. ADMIN MUTATIONS (STRICTLY PROTECTED BY OWNER AUTH CHECK)
+    // =========================================================================
+    function assertOwnerAccess() {
+      if (!isAuthorizedOwner(currentAuthUser)) {
+        showToast('ONLY FOR ADMIN: Unauthorized action blocked.');
+        return false;
+      }
+      return true;
+    }
+
+    function syncProfilePhotoUI() {
+      const imgEl = document.getElementById('heroProfileImg');
+      const placeholderEl = document.getElementById('heroProfilePlaceholder');
+      const adminPreview = document.getElementById('adminPhotoPreview');
+
+      if (state.profileImageDataUrl) {
+        imgEl.src = state.profileImageDataUrl;
+        imgEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+        if (adminPreview) {
+          adminPreview.src = state.profileImageDataUrl;
+          adminPreview.classList.remove('hidden');
+        }
+      } else {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+        if (adminPreview) {
+          adminPreview.src = '';
+          adminPreview.classList.add('hidden');
+        }
+      }
+    }
+
+    document.getElementById('profilePhotoInput').addEventListener('change', async (e) => {
+      if (!assertOwnerAccess()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid JPG, PNG, or WEBP image.');
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('Please select a photo under 3 MB.');
+        return;
+      }
+
+      if (supabaseClient) {
+        const filePath = `owner/profile-${Date.now()}.${file.name.split('.').pop()}`;
+        const { error } = await supabaseClient.storage
+          .from('portfolio-assets')
+          .upload(filePath, file, { upsert: true });
+        if (!error) {
+          const { data: pub } = supabaseClient.storage.from('portfolio-assets').getPublicUrl(filePath);
+          state.profileImageDataUrl = pub.publicUrl;
+          await saveState();
+          syncProfilePhotoUI();
+          showToast('Profile photo uploaded to cloud & saved!');
+          return;
+        }
+      }
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        state.profileImageDataUrl = reader.result;
+        await saveState();
+        syncProfilePhotoUI();
+        showToast('Profile photo updated & saved!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function removeProfilePhoto() {
+      if (!assertOwnerAccess()) return;
+      state.profileImageDataUrl = '';
+      await saveState();
+      syncProfilePhotoUI();
+      showToast('Profile photo removed.');
+    }
+
+    document.getElementById('resumeFileInput').addEventListener('change', async (e) => {
+      if (!assertOwnerAccess()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.type !== 'application/pdf') {
+        showToast('Only PDF files are permitted!');
+        return;
+      }
+      if (file.size > 4.5 * 1024 * 1024) {
+        showToast('Please select a PDF smaller than 4.5 MB.');
+        return;
+      }
+
+      if (supabaseClient) {
+        const filePath = `owner/resume-${Date.now()}.pdf`;
+        const { error } = await supabaseClient.storage
+          .from('portfolio-assets')
+          .upload(filePath, file, { upsert: true, contentType: 'application/pdf' });
+        if (!error) {
+          const { data: pub } = supabaseClient.storage.from('portfolio-assets').getPublicUrl(filePath);
+          state.customResumeDataUrl = pub.publicUrl;
+          state.customResumeName = file.name;
+          await saveState();
+          syncResumeUI();
+          showToast('PDF Resume uploaded to cloud & saved!');
+          return;
+        }
+      }
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        state.customResumeDataUrl = reader.result;
+        state.customResumeName = file.name;
+        await saveState();
+        syncResumeUI();
+        showToast('PDF Resume uploaded & saved!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function resetDefaultResume() {
+      if (!assertOwnerAccess()) return;
+      state.customResumeDataUrl = '';
+      state.customResumeName = '';
+      generatedPdfBlobUrl = '';
+      await saveState();
+      syncResumeUI();
+      showToast('Reset to built-in ATS Resume PDF.');
+    }
+
+    // =========================================================================
+    // 6. PROJECT MODAL & ADMIN PANEL UI HANDLERS
+    // =========================================================================
+    function openProjectModal(idx) {
+      const p = state.projects[idx];
+      document.getElementById('modalProjectTitle').textContent = p.title;
+      document.getElementById('modalProjectDesc').textContent = p.description;
+      document.getElementById('modalProjectTech').innerHTML = p.technologies
+        .map((t) => `<span class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-600/10 text-blue-700 dark:text-blue-300">${t}</span>`)
+        .join('');
+
+      let linksHtml = '';
+      if (p.githubUrl) {
+        linksHtml += `<a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-navy-800 text-white">GitHub Repository</a>`;
+      }
+      if (p.liveDemoUrl) {
+        linksHtml += `<a href="${p.liveDemoUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white">Live Dashboard</a>`;
+      }
+      if (!linksHtml) {
+        linksHtml = `<p class="text-xs text-slate-500">Add your GitHub or Live Power BI link anytime via the Admin Panel.</p>`;
+      }
+      document.getElementById('modalProjectLinks').innerHTML = linksHtml;
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.add('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      if (!assertOwnerAccess()) return;
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+      document.querySelectorAll('.admin-tab').forEach((b) => {
+        b.classList.remove('bg-blue-600', 'text-white');
+        b.classList.add('text-slate-600', 'dark:text-slate-300');
+      });
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      activeBtn.classList.add('bg-blue-600', 'text-white');
+      activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+    }
+
+    async function renderAdminLists() {
+      if (!isAuthorizedOwner(currentAuthUser)) return;
+
+      let savedMsgs = getSavedMessages();
+      if (supabaseClient) {
+        const { data: cloudMsgs } = await supabaseClient
+          .from('contact_messages')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (Array.isArray(cloudMsgs)) {
+          savedMsgs = cloudMsgs.map((m) => ({
+            id: m.id,
+            name: m.name,
+            mobile: m.mobile,
+            email: m.email,
+            subject: m.subject,
+            message: m.message,
+            date: new Date(m.created_at).toLocaleString(),
+          }));
+        }
+      }
+
+      document.getElementById('inboxCount').textContent = savedMsgs.length;
+
+      // Projects Admin List
+      document.getElementById('adminProjectsList').innerHTML = state.projects
+        .map(
+          (p, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white">${p.title}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.description}</p>
+            <p class="text-[11px] text-blue-500 mt-1">${p.technologies.join(' • ')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editProject(${i})" class="px-2.5 py-1.5 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-semibold">Edit</button>
+            <button onclick="deleteProject(${i})" class="px-2.5 py-1.5 rounded-lg bg-red-500/10 text-red-500 text-xs font-semibold">Delete</button>
+          </div>
+        </div>`
+        )
+        .join('');
+
+      // Certifications Admin List
+      document.getElementById('adminCertList').innerHTML = state.certifications
+        .map(
+          (c, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+          <p class="font-bold text-xs text-slate-900 dark:text-white">${c.code} – ${c.title}</p>
+          <input type="text" value="${c.issueDate}" onchange="updateCertField(${i}, 'issueDate', this.value)" placeholder="Issue Date (e.g. Nov 2026)" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+          <input type="text" value="${c.credentialId}" onchange="updateCertField(${i}, 'credentialId', this.value)" placeholder="Credential ID" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+          <input type="url" value="${c.verificationUrl}" onchange="updateCertField(${i}, 'verificationUrl', this.value)" placeholder="Verification URL" class="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs" />
+        </div>`
+        )
+        .join('');
+
+      // Permanent Inbox List
+      document.getElementById('adminInboxList').innerHTML =
+        savedMsgs.length === 0
+          ? `<div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-800/50 text-center text-xs text-slate-500">No messages in inbox yet. When visitors submit the Contact form, their Name, Mobile Number, Email, Subject, and Message will be saved here.</div>`
+          : savedMsgs
+              .map(
+                (m) => `
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row justify-between items-start gap-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-slate-900 dark:text-white">${m.name}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${m.mobile || 'No mobile'}</span>
+                  <span class="text-xs text-blue-600 dark:text-blue-400">${m.email}</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">Subject: ${m.subject}</p>
+                <p class="text-sm text-slate-600 dark:text-slate-200 bg-white dark:bg-navy-900/80 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800">${m.message}</p>
+                <p class="text-[11px] text-slate-400">Received: ${m.date}</p>
+              </div>
+              <button onclick="deleteMessageById('${m.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/25 text-xs font-semibold hover:bg-red-500 hover:text-white transition-colors shrink-0">
+                Delete
+              </button>
+            </div>`
+              )
+              .join('');
+
+      // Security Audit Logs (pulls from Supabase failed_login_attempts if available, plus local session logs)
+      let logs = JSON.parse(localStorage.getItem(SECURITY_LOGS_KEY) || '[]');
+      if (supabaseClient) {
+        const { data: cloudLogs } = await supabaseClient
+          .from('failed_login_attempts')
+          .select('*')
+          .order('attempted_at', { ascending: false })
+          .limit(20);
+        if (Array.isArray(cloudLogs) && cloudLogs.length > 0) {
+          logs = cloudLogs.map((row, index) => ({
+            timestamp: new Date(row.attempted_at).toLocaleString(),
+            event: 'Failed Admin Login Attempt (Server Logged)',
+            attemptNumber: cloudLogs.length - index,
+            alertDispatched: 'Email Alert Dispatched',
+            deviceInfo: `${row.ip_address || 'IP Logged'} • ${(row.user_agent || '').slice(0, 65)}`,
+          }));
+        }
+      }
+
+      document.getElementById('securityAuditList').innerHTML =
+        logs.length === 0
+          ? `<div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-800/50 text-xs text-slate-500">No unauthorized or failed login attempts recorded.</div>`
+          : logs
+              .map(
+                (l) => `
+              <div class="p-3.5 rounded-xl bg-red-500/5 border border-red-500/20 text-xs flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-red-600 dark:text-red-400">${l.event} (Attempt #${l.attemptNumber})</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${l.timestamp} &bull; ${l.deviceInfo}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-navy-800 text-[11px] font-semibold">${l.alertDispatched}</span>
+              </div>`
+              )
+              .join('');
+    }
+
+    document.getElementById('adminProjectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!assertOwnerAccess()) return;
+      const idx = parseInt(document.getElementById('editProjectIndex').value, 10);
+      const item = {
+        id: idx >= 0 ? state.projects[idx].id : undefined,
+        title: document.getElementById('pTitle').value.trim(),
+        description: document.getElementById('pDesc').value.trim(),
+        technologies: document
+          .getElementById('pTech')
+          .value.split(',')
+          .map((t) => t.trim())
+          .filter(Boolean),
+        githubUrl: document.getElementById('pGithub').value.trim(),
+        liveDemoUrl: document.getElementById('pDemo').value.trim(),
+      };
+
+      if (supabaseClient) {
+        if (item.id) {
+          await supabaseClient
+            .from('portfolio_projects')
+            .update({
+              title: item.title,
+              description: item.description,
+              technologies: item.technologies,
+              github_url: item.githubUrl,
+              live_demo_url: item.liveDemoUrl,
+            })
+            .eq('id', item.id);
+        } else {
+          const { data: inserted } = await supabaseClient
+            .from('portfolio_projects')
+            .insert({
+              title: item.title,
+              description: item.description,
+              technologies: item.technologies,
+              github_url: item.githubUrl,
+              live_demo_url: item.liveDemoUrl,
+              sort_order: state.projects.length + 1,
+            })
+            .select()
+            .single();
+          if (inserted) item.id = inserted.id;
+        }
+      }
+
+      if (idx >= 0) {
+        state.projects[idx] = item;
+        showToast('Project updated!');
+      } else {
+        state.projects.push(item);
+        showToast('Project added!');
+      }
+      generatedPdfBlobUrl = '';
+      document.getElementById('editProjectIndex').value = '-1';
+      document.getElementById('projectFormHeading').textContent = 'Add New Project';
+      e.target.reset();
+      await saveState();
+      renderAll();
+      renderAdminLists();
+    });
+
+    function editProject(idx) {
+      if (!assertOwnerAccess()) return;
+      const p = state.projects[idx];
+      document.getElementById('editProjectIndex').value = idx;
+      document.getElementById('projectFormHeading').textContent = 'Edit Project';
+      document.getElementById('pTitle').value = p.title;
+      document.getElementById('pDesc').value = p.description;
+      document.getElementById('pTech').value = p.technologies.join(', ');
+      document.getElementById('pGithub').value = p.githubUrl || '';
+      document.getElementById('pDemo').value = p.liveDemoUrl || '';
+    }
+
+    async function deleteProject(idx) {
+      if (!assertOwnerAccess()) return;
+      const target = state.projects[idx];
+      if (supabaseClient && target?.id) {
+        await supabaseClient.from('portfolio_projects').delete().eq('id', target.id);
+      }
+      state.projects.splice(idx, 1);
+      generatedPdfBlobUrl = '';
+      await saveState();
+      renderAll();
+      renderAdminLists();
+      showToast('Project deleted.');
+    }
+
+    async function updateCertField(idx, field, val) {
+      if (!assertOwnerAccess()) return;
+      state.certifications[idx][field] = val.trim();
+      generatedPdfBlobUrl = '';
+      await saveState();
+      renderCertifications();
+      lucide.createIcons();
+      showToast('Certification updated.');
+    }
+
+    async function saveEducationSettings() {
+      if (!assertOwnerAccess()) return;
+      state.education.degree = document.getElementById('eduDegreeInput').value.trim();
+      state.education.institution = document.getElementById('eduInstInput').value.trim();
+      state.education.cgpa = document
+        .getElementById('eduCgpaInput')
+        .value.replace(/\s*\((Sem|Semester)\s*1\)/gi, '')
+        .trim();
+      generatedPdfBlobUrl = '';
+      await saveState();
+      renderEducation();
+      lucide.createIcons();
+      showToast('Education & CGPA updated!');
+    }
+
+    async function deleteMessageById(id) {
+      if (!assertOwnerAccess()) return;
+      if (supabaseClient) {
+        await supabaseClient.from('contact_messages').delete().eq('id', id);
+      }
+      const updated = getSavedMessages().filter((m) => String(m.id) !== String(id));
+      saveMessages(updated);
+      renderAdminLists();
+      showToast('Message permanently deleted.');
+    }
+
+    // Public Contact Form Submission -> Inserts into Supabase 'contact_messages' (RLS allows public INSERT, owner-only SELECT/DELETE)
+    const contactFormEl = document.getElementById('contactForm');
+    if (contactFormEl) {
+      contactFormEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('contactName').value.trim(),
+          mobile: document.getElementById('contactMobile').value.trim(),
+          email: document.getElementById('contactSenderEmail').value.trim(),
+          subject: document.getElementById('contactSubject').value.trim(),
+          message: document.getElementById('contactMessage').value.trim(),
+        };
+
+        if (supabaseClient) {
+          await supabaseClient.from('contact_messages').insert(payload);
+        }
+
+        const existing = getSavedMessages();
+        existing.unshift({
+          id: `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          ...payload,
+          date: new Date().toLocaleString(),
+        });
+        saveMessages(existing);
+        e.target.reset();
+        showToast('Thank you! Your message has been sent securely to Mohit.');
+      });
+    }
+
+    // =========================================================================
+    // 7. RENDER FUNCTIONS & THEME / MENU CONTROLS
+    // =========================================================================
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (moonIcon) moonIcon.classList.add('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        if (sunIcon) sunIcon.classList.add('hidden');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+      }
+      localStorage.setItem('mohit_theme', theme);
+      renderRadarChart();
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    function renderCareerInterests() {
+      const container = document.getElementById('careerInterestsList');
+      if (!container) return;
+      container.innerHTML = state.careerInterests
+        .map(
+          (interest) => `
+          <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200/60 dark:border-slate-700/60 text-sm font-medium text-slate-800 dark:text-slate-200">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+            <span>${interest}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderEducation() {
+      const container = document.getElementById('educationTimeline');
+      if (!container) return;
+      const edu = state.education;
+      const cleanCgpa = String(edu.cgpa || '9.08').replace(/\s*\((Sem|Semester)\s*1\)/gi, '').trim();
+      document.getElementById('snapshotCgpa').textContent = cleanCgpa;
+
+      const degInp = document.getElementById('eduDegreeInput');
+      const instInp = document.getElementById('eduInstInput');
+      const cgpaInp = document.getElementById('eduCgpaInput');
+      if (degInp) degInp.value = edu.degree;
+      if (instInp) instInp.value = edu.institution;
+      if (cgpaInp) cgpaInp.value = cleanCgpa;
+
+      container.innerHTML = `
+        <div class="relative pl-6 sm:pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 border-4 border-white dark:border-navy-950"></span>
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600/10 text-blue-700 dark:text-blue-300">${edu.duration}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">CGPA: ${cleanCgpa}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${edu.degree}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${edu.institution}</p>
+          </div>
+        </div>`;
+    }
+
+    function setSkillFilter(category) {
+      activeSkillFilter = category;
+      renderSkills();
+      lucide.createIcons();
+    }
+
+    function renderSkills() {
+      const filtersEl = document.getElementById('skillFilters');
+      const gridEl = document.getElementById('skillsGrid');
+      if (!filtersEl || !gridEl) return;
+
+      const categories = ['All', ...new Set(state.skills.map((s) => s.category))];
+      filtersEl.innerHTML = categories
+        .map(
+          (cat) => `
+          <button onclick="setSkillFilter('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+            activeSkillFilter === cat
+              ? 'bg-blue-600 text-white shadow-glow'
+              : 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:border-blue-500 border border-transparent'
+          }">
+            ${cat}
+          </button>`
+        )
+        .join('');
+
+      const filtered =
+        activeSkillFilter === 'All'
+          ? state.skills
+          : state.skills.filter((s) => s.category === activeSkillFilter);
+
+      gridEl.innerHTML = filtered
+        .map(
+          (skill) => `
+          <div class="glass-card rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">${skill.name}</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${skill.category}</p>
+              </div>
+              <span class="text-xs font-bold text-blue-600 dark:text-blue-400">${skill.proficiency}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-navy-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-blue-600 to-violet-600" style="width: ${skill.proficiency}%"></div>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      renderRadarChart();
+    }
+
+    function renderRadarChart() {
+      const svg = document.getElementById('radarChart');
+      if (!svg) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const axes = [
+        { label: 'Data Analytics', val: 0.93 },
+        { label: 'Programming', val: 0.87 },
+        { label: 'Web Dev', val: 0.88 },
+        { label: 'Tools & BI', val: 0.89 },
+      ];
+      const cx = 160;
+      const cy = 145;
+      const maxR = 88;
+      const strokeColor = isDark ? 'rgba(148,163,184,0.25)' : 'rgba(100,116,139,0.25)';
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+
+      let rings = '';
+      [0.25, 0.5, 0.75, 1].forEach((level) => {
+        const pts = axes
+          .map((_, idx) => {
+            const angle = (Math.PI * 2 * idx) / axes.length - Math.PI / 2;
+            return `${cx + maxR * level * Math.cos(angle)},${cy + maxR * level * Math.sin(angle)}`;
+          })
+          .join(' ');
+        rings += `<polygon points="${pts}" fill="none" stroke="${strokeColor}" stroke-width="1" />`;
+      });
+
+      let axisLines = '';
+      let labels = '';
+      const dataPoints = [];
+
+      axes.forEach((ax, idx) => {
+        const angle = (Math.PI * 2 * idx) / axes.length - Math.PI / 2;
+        const xEnd = cx + maxR * Math.cos(angle);
+        const yEnd = cy + maxR * Math.sin(angle);
+        axisLines += `<line x1="${cx}" y1="${cy}" x2="${xEnd}" y2="${yEnd}" stroke="${strokeColor}" stroke-width="1" />`;
+
+        const lx = cx + (maxR + 24) * Math.cos(angle);
+        const ly = cy + (maxR + 18) * Math.sin(angle);
+        labels += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="${textColor}" font-size="11" font-weight="600">${ax.label}</text>`;
+
+        dataPoints.push(`${cx + maxR * ax.val * Math.cos(angle)},${cy + maxR * ax.val * Math.sin(angle)}`);
+      });
+
+      svg.innerHTML = `
+        ${rings}
+        ${axisLines}
+        <polygon points="${dataPoints.join(' ')}" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="2.5" />
+        ${labels}
+      `;
+    }
+
+    function renderCertifications() {
+      const container = document.getElementById('certificationsGrid');
+      if (!container) return;
+      container.innerHTML = state.certifications
+        .map(
+          (c) => `
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-blue-500/40 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-blue-600/10 text-blue-700 dark:text-blue-300">${c.code}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                  c.status === 'Completed'
+                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                    : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
+                }">${c.status}</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">${c.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Issued by ${c.issuer}</p>
+              ${c.issueDate ? `<p class="text-[11px] text-slate-500 mt-2">Issued: ${c.issueDate}</p>` : ''}
+              ${c.credentialId ? `<p class="text-[11px] text-slate-500">ID: ${c.credentialId}</p>` : ''}
+            </div>
+            ${
+              c.verificationUrl
+                ? `<a href="${c.verificationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                    <span>Verify Credential</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>`
+                : `<span class="text-[11px] text-slate-400">Credential details manageable in Admin</span>`
+            }
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projectsGrid');
+      if (!container) return;
+      document.getElementById('snapshotProjectCount').textContent = `${state.projects.length}+`;
+
+      container.innerHTML = state.projects
+        .map(
+          (p, i) => `
+          <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-blue-500/50 transition-all">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-white flex items-center justify-center shadow-glow">
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.description}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${p.technologies
+                  .map(
+                    (t) =>
+                      `<span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300">${t}</span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+              <button onclick="openProjectModal(${i})" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 transition-colors">
+                <span>View Details</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+              ${
+                p.githubUrl
+                  ? `<a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200">GitHub</a>`
+                  : ''
+              }
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderExperience() {
+      const container = document.getElementById('experienceTimeline');
+      if (!container) return;
+      container.innerHTML = state.experiences
+        .map(
+          (exp) => `
+          <div class="relative pl-6 sm:pl-8">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-violet-600 border-4 border-white dark:border-navy-950"></span>
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${exp.role}</h3>
+                  <p class="text-sm font-semibold text-violet-600 dark:text-violet-400">${exp.company} &bull; ${exp.mode}</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-violet-600/10 text-violet-700 dark:text-violet-300">${exp.duration}</span>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                ${exp.highlights
+                  .map(
+                    (h) => `
+                    <li class="flex items-start gap-2.5">
+                      <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                      <span>${h}</span>
+                    </li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderAll() {
+      syncProfilePhotoUI();
+      renderCareerInterests();
+      renderEducation();
+      renderSkills();
+      renderCertifications();
+      renderProjects();
+      renderExperience();
+      syncResumeUI();
+      lucide.createIcons();
+    }
+
+    // Boot Application & Restore Persistent Supabase Auth Session
+    window.addEventListener('DOMContentLoaded', async () => {
+      const savedTheme = localStorage.getItem('mohit_theme') || 'dark';
+      renderAll();
+      applyTheme(savedTheme);
+
+      if (supabaseClient) {
+        await checkExistingSession();
+        await syncFromSupabaseCloud();
+      }
+    });
+  </script>
+</body>
+</html>
